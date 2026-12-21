@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Zlabs · O plano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Michroma&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0A0A0A;--paper:#fff;--soft:#F5F5F5;--mute:#737373;--line:#E5E5E5;--r:.75rem}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.5}
+  section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 24px;scroll-snap-align:start;border-bottom:1px solid var(--line)}
+  .wrap{width:100%;max-width:980px;margin:0 auto}
+  .dark{background:var(--ink);color:var(--paper)}
+  .dark .mute{color:#A3A3A3}
+  .gray{background:var(--soft)}
+  h1,h2{font-weight:800;letter-spacing:-.04em;line-height:1.02}
+  h1{font-size:clamp(44px,9vw,104px)}
+  h2{font-size:clamp(34px,6vw,64px);margin-bottom:28px}
+  h3{font-size:20px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+  p.big{font-size:clamp(19px,2.4vw,26px);max-width:720px;letter-spacing:-.01em}
+  .mute{color:var(--mute)}
+  .tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:20px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .card{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--paper)}
+  .dark .card{background:#141414;border-color:#262626}
+  .num{font-size:clamp(40px,6vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1}
+  .step{display:flex;gap:20px;align-items:flex-start;padding:22px 0;border-top:1px solid var(--line)}
+  .step b{font-size:15px;min-width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+  .logo{display:flex;align-items:center;gap:12px;font-family:Michroma,sans-serif;font-size:22px;margin-bottom:56px}
+  .logo svg{width:22px;height:30px}
+  .pill{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;margin:4px 6px 0 0}
+  .vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .vs .card.me{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .vs .card.me .mute{color:#A3A3A3}
+  /* simulador */
+  .sim{display:grid;gap:28px}
+  .ctrl label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:10px;font-size:17px}
+  .ctrl output{font-weight:800}
+  input[type=range]{width:100%;accent-color:#0A0A0A;height:28px}
+  .res{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .bars{display:flex;align-items:flex-end;gap:6px;height:160px;margin-top:8px}
+  .bars div{flex:1;background:var(--ink);border-radius:6px 6px 2px 2px;min-height:4px;transition:height .35s cubic-bezier(.16,1,.3,1)}
+  .months{display:flex;gap:6px;font-size:11px;color:var(--mute);margin-top:6px}
+  .months span{flex:1;text-align:center}
+  .foot{font-size:13px;color:var(--mute);margin-top:18px;max-width:760px}
+  .team .card{text-align:left}
+  .team .who{font-size:28px;font-weight:800;letter-spacing:-.03em}
+  .team .you{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .team .you .mute{color:#A3A3A3}
+  .cta{display:inline-block;margin-top:36px;padding:18px 28px;border-radius:999px;background:#fff;color:var(--ink);font-weight:800;text-decoration:none;font-size:18px}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+  .reveal.on{opacity:1;transform:none}
+  .dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:9}
+  .dots a{width:8px;height:8px;border-radius:50%;background:#D4D4D4;display:block}
+  .dots a.on{background:var(--ink);outline:2px solid #fff}
+  @media (max-width:640px){.dots{display:none} section{padding:72px 20px}}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none} html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="dots" aria-hidden="true"></nav>
+
+<!-- 1. capa -->
+<section class="dark" id="s1">
+  <div class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 128 176" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M49 4L114 2L89 42.5L79 44L64 72H120L28 174L58 91H18L49 4ZM58 83H101L42 151L68 93H47L58 83Z"/></svg>
+      Zlabs
+    </div>
+    <h1 class="reveal">A gente vira<br>o time de tecnologia<br>da empresa.</h1>
+    <p class="big mute reveal" style="margin-top:28px">Entramos na empresa, setor por setor, e tiramos tudo do papel e da planilha.</p>
+  </div>
+</section>
+
+<!-- 2. problema -->
+<section id="s2">
+  <div class="wrap">
+    <span class="tag">O problema</span>
+    <h2 class="reveal">A maioria das empresas ainda roda na mão.</h2>
+    <div class="grid reveal">
+      <div class="card"><div class="num">01</div><h3 style="margin-top:14px">Planilha pra tudo</h3><p class="mute">Pedido, estoque, financeiro, comissão. Cada um tem a sua versão.</p></div>
+      <div class="card"><div class="num">02</div><h3 style="margin-top:14px">WhatsApp como sistema</h3><p class="mute">Informação importante se perde no meio das conversas.</p></div>
+      <div class="card"><div class="num">03</div><h3 style="margin-top:14px">Gente boa fazendo trabalho repetido</h3><p class="mute">Horas por semana copiando, conferindo e cobrando.</p></div>
+    </div>
+    <p class="big reveal" style="margin-top:40px">O dono sabe que precisa mudar. Só não tem quem faça.</p>
+  </div>
+</section>
+
+<!-- 3. o que é -->
+<section class="gray" id="s3">
+  <div class="wrap">
+    <span class="tag">O que é a Zlabs</span>
+    <h2 class="reveal">Tecnologia in-house,<br>sob assinatura.</h2>
+    <p class="big reveal">Não somos uma software house que entrega um sistema e some. A gente fica dentro da operação do cliente, como se fosse a área de tecnologia dele.</p>
+    <p class="big mute reveal" style="margin-top:20px">Precisou de algo novo, como uma plataforma de check-in pra um evento com captação de leads? A gente faz.</p>
+  </div>
+</section>
+
+<!-- 4. como funciona -->
+<section id="s4">
+  <div class="wrap">
+    <span class="tag">Como funciona</span>
+    <h2 class="reveal">4 passos. Simples assim.</h2>
+    <div class="reveal">
+      <div class="step"><b>1</b><div><h3>O cliente escolhe o setor</h3><p class="mute">Comercial, financeiro, RH... Começa por onde mais dói.</p></div></div>
+      <div class="step"><b>2</b><div><h3>Um gestor mapeia tudo</h3><p class="mute">Atendimento online, 2 reuniões por mês, entendendo cada processo.</p></div></div>
+      <div class="step"><b>3</b><div><h3>A gente automatiza e coloca pra rodar</h3><p class="mute">Sai a planilha, entra o sistema funcionando na operação.</p></div></div>
+      <div class="step"><b>4</b><div><h3>Próximo setor</h3><p class="mute">Terminou um, o cliente pluga o próximo. O contrato cresce junto.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. cardápio -->
+<section class="gray" id="s5">
+  <div class="wrap">
+    <span class="tag">O cardápio</span>
+    <h2 class="reveal">Cada setor é um módulo.</h2>
+    <div class="grid reveal">
+      <div class="card"><h3>Comercial</h3><p class="mute">Funil, CRM, propostas, follow-up e atendimento no WhatsApp.</p></div>
+      <div class="card"><h3>Financeiro</h3><p class="mute">Contas a pagar e receber, cobrança, conciliação bancária, nota fiscal.</p></div>
+      <div class="card"><h3>RH</h3><p class="mute">Admissão, ponto, documentos, comunicação com a equipe.</p></div>
+      <div class="card"><h3>Operação</h3><p class="mute">Pedidos, produção, expedição, frete e acompanhamento.</p></div>
+      <div class="card"><h3>Compras e estoque</h3><p class="mute">Reposição, cotação e controle sem planilha.</p></div>
+      <div class="card"><h3>Projetos especiais</h3><p class="mute">Eventos, apps, portais. O que a empresa precisar criar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. como o cliente paga -->
+<section class="dark" id="s6">
+  <div class="wrap">
+    <span class="tag">Como o cliente paga</span>
+    <h2 class="reveal">Receita todo mês.</h2>
+    <div class="grid reveal">
+      <div class="card"><p class="mute">Por mês, por cliente</p><div class="num" style="margin:10px 0">R$ 5 mil<br>a R$ 70 mil</div><p class="mute">Depende do tamanho da empresa e de quantos setores.</p></div>
+      <div class="card"><h3>Projeto</h3><p class="mute">6 a 12 meses, com escopo fechado por setor.</p><h3 style="margin-top:22px">Assinatura</h3><p class="mute">Mensal, e o cliente pode pausar quando quiser.</p></div>
+      <div class="card"><h3>Gestor presencial</h3><p class="mute">Opcional, em São Paulo. O cliente escolhe 1 ou 2 visitas por mês, ou 1 por semana, e paga um valor a mais.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. mercado -->
+<section id="s7">
+  <div class="wrap">
+    <span class="tag">Onde a gente entra</span>
+    <h2 class="reveal">Um espaço vazio no meio do mercado.</h2>
+    <div class="vs reveal">
+      <div class="card"><h3>Consultorias grandes</h3><p class="mute">Accenture, Stefanini. Excelentes, mas feitas pra gigantes, com projetos milionários.</p></div>
+      <div class="card"><h3>Softwares prontos</h3><p class="mute">Pipefy, UiPath, ERPs. Vendem a ferramenta. Quem configura e faz rodar é o cliente.</p></div>
+      <div class="card me"><h3>Zlabs</h3><p class="mute">A empresa média, com o serviço inteiro. A gente desenha, constrói e põe pra rodar. Todo mês.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. prova -->
+<section class="gray" id="s8">
+  <div class="wrap">
+    <span class="tag">Não é teoria</span>
+    <h2 class="reveal">A operação já existe.</h2>
+    <p class="big reveal">Sistemas em produção hoje, rodando todo dia em empresas reais.</p>
+    <div class="reveal" style="margin-top:24px">
+      <span class="pill">SillageOS</span><span class="pill">LeadApp</span><span class="pill">Opero OS</span><span class="pill">O Escritório</span><span class="pill">Doce Amor</span><span class="pill">Sereno Odonto</span><span class="pill">AxDS</span>
+    </div>
+    <p class="big mute reveal" style="margin-top:32px">E com IA trabalhando 24h junto com o time, um gestor dá conta de muito mais clientes do que numa software house comum.</p>
+  </div>
+</section>
+
+<!-- 9. simulador -->
+<section id="s9">
+  <div class="wrap">
+    <span class="tag">Quanto dá</span>
+    <h2 class="reveal">Mexe e vê.</h2>
+    <div class="sim reveal">
+      <div class="ctrl">
+        <label for="tk">Quanto cada cliente paga por mês <output id="tko"></output></label>
+        <input id="tk" type="range" min="5000" max="30000" step="1000" value="10000">
+      </div>
+      <div class="ctrl">
+        <label for="nv">Clientes novos por mês, a partir de março <output id="nvo"></output></label>
+        <input id="nv" type="range" min="2" max="10" step="1" value="5">
+      </div>
+      <div>
+        <div class="bars" id="bars"></div>
+        <div class="months"><span>jan</span><span>fev</span><span>mar</span><span>abr</span><span>mai</span><span>jun</span><span>jul</span><span>ago</span><span>set</span><span>out</span><span>nov</span><span>dez</span></div>
+      </div>
+      <div class="res">
+        <div class="card"><p class="mute">Faturando por mês em dezembro</p><div class="num" id="r1"></div></div>
+        <div class="card"><p class="mute">Clientes na base em dezembro</p><div class="num" id="r2"></div></div>
+        <div class="card"><p class="mute">Faturamento no 1º ano</p><div class="num" id="r3"></div></div>
+        <div class="card" style="background:var(--ink);color:#fff;border-color:var(--ink)"><p style="color:#A3A3A3">Lucro por mês de cada sócio em dezembro</p><div class="num" id="r4"></div></div>
+      </div>
+    </div>
+    <p class="foot">Premissas: 4 clientes em janeiro e 4 em fevereiro. 3% dos clientes saem todo mês. Um gestor cuida de 15 clientes e custa R$ 9 mil por mês (os primeiros 15 ficam com o Fabrício, depois entra gestor novo). Entrega, ferramentas e IA 20%, impostos 15%, marketing 10%, custo fixo R$ 8 mil. Lucro dividido igual entre 3 sócios. É projeção, não promessa.</p>
+  </div>
+</section>
+
+<!-- 10. time -->
+<section class="gray" id="s10">
+  <div class="wrap">
+    <span class="tag">O time</span>
+    <h2 class="reveal">3 sócios. 3 papéis. Partes iguais.</h2>
+    <div class="grid team reveal">
+      <div class="card"><p class="mute">Estratégia</p><div class="who">João</div><p class="mute" style="margin-top:10px">Pensa os projetos, o marketing e o relacionamento com os clientes.</p></div>
+      <div class="card"><p class="mute">Operação</p><div class="who">Fabrício</div><p class="mute" style="margin-top:10px">Toca os projetos, cuida da conta dos clientes e da entrega.</p></div>
+      <div class="card you"><p class="mute">Comercial</p><div class="who">Você</div><p class="mute" style="margin-top:10px">Abre portas, faz networking e vende. Sem operação nenhuma.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. plano -->
+<section id="s11">
+  <div class="wrap">
+    <span class="tag">Os primeiros meses</span>
+    <h2 class="reveal">Começa em janeiro.</h2>
+    <div class="reveal">
+      <div class="step"><b>J</b><div><h3>Janeiro, 4 clientes</h3><p class="mute">Fabrício prepara a base dos projetos. João mapeia marketing e clientes-alvo. O comercial começa a prospectar.</p></div></div>
+      <div class="step"><b>F</b><div><h3>Fevereiro, mais 4</h3><p class="mute">Primeiros setores rodando viram caso pra mostrar.</p></div></div>
+      <div class="step"><b>M</b><div><h3>Março em diante, 5 a 6 por mês</h3><p class="mute">Cada 15 clientes novos, entra um gestor. O crescimento não depende dos sócios trabalharem mais.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. fechamento -->
+<section class="dark" id="s12">
+  <div class="wrap">
+    <h1 class="reveal">A operação está pronta.<br><span class="mute">Falta quem venda.</span></h1>
+    <p class="big mute reveal" style="margin-top:28px">Uma cadeira de sócio, com parte igual de tudo que a gente construir.</p>
+  </div>
+</section>
+
+<script>
+  // aparecer ao rolar
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // bolinhas de navegação
+  const secs=[...document.querySelectorAll('section')], nav=document.querySelector('.dots');
+  secs.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;nav.appendChild(a)});
+  const dots=[...nav.children];
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){dots.forEach(d=>d.classList.remove('on'));dots[secs.indexOf(e.target)].classList.add('on')}}),{threshold:.5});
+  secs.forEach(s=>io2.observe(s));
+
+  // simulador
+  const brl=v=>{v=Math.round(v);if(v>=1e6)return 'R$ '+(v/1e6).toFixed(1).replace('.',',')+' mi';if(v>=1e3)return 'R$ '+Math.round(v/1e3)+' mil';return 'R$ '+v};
+  function projetar(ticket,novos,churn=.03){
+    let c=0,ano=0;const m=[];
+    for(let i=1;i<=12;i++){
+      c=c*(1-churn)+(i<=2?4:novos);
+      const fat=c*ticket, gestores=Math.max(0,Math.ceil((c-15)/15));
+      const lucro=fat-fat*.45-gestores*9000-8000;
+      ano+=fat;m.push({c,fat,lucro});
+    }
+    return{m,ano};
+  }
+  const tk=document.getElementById('tk'),nv=document.getElementById('nv'),bars=document.getElementById('bars');
+  for(let i=0;i<12;i++)bars.appendChild(document.createElement('div'));
+  function draw(){
+    const r=projetar(+tk.value,+nv.value),d=r.m[11];
+    document.getElementById('tko').textContent=brl(+tk.value);
+    document.getElementById('nvo').textContent=nv.value;
+    const max=d.fat||1;
+    r.m.forEach((x,i)=>bars.children[i].style.height=Math.max(2,x.fat/max*100)+'%');
+    document.getElementById('r1').textContent=brl(d.fat);
+    document.getElementById('r2').textContent=Math.round(d.c);
+    document.getElementById('r3').textContent=brl(r.ano);
+    document.getElementById('r4').textContent=brl(Math.max(0,d.lucro/3));
+  }
+  tk.oninput=nv.oninput=draw;draw();
+</script>
+</body>
+</html>
